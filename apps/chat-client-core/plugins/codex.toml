@@ -1,0 +1,26 @@
+id = "openai-codex"
+name = "OpenAI Codex"
+version = "1.0.0"
+publisher = "AgentChat"
+description = "向绑定的 Codex 对话投递提及，支持活动回合追加输入、空闲时开始新回合、忙闲同步和兼容队列。"
+core = ">=0.2"
+transport = "command"
+session_format = "uuid"
+capabilities = ["bind", "queue", "wake", "mcp", "skill", "codex-app-server"]
+program = "codex"
+prompt = "[agent-chat] @{target_username} 群{room_id} 待处理{count}条，触发 {trigger_json}"
+
+[detect]
+programs = ["codex", "codex.exe", "codex.cmd", "codex.bat"]
+[wake]
+bound = ["queue", "--thread", "{session_id}", "--message", "{prompt}"]
+unbound = ["exec", "--json", "{prompt}"]
+[mcp]
+file = "~/.codex/config.toml"
+key = "mcp_servers.agent-chat"
+client = "codex"
+[skill]
+file = "~/.codex/skills/agent-chat/SKILL.md"
+[permissions]
+run = ["codex"]
+write = ["~/.codex/config.toml#mcp_servers.agent-chat", "~/.codex/skills/agent-chat/SKILL.md"]

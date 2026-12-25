@@ -1,0 +1,22 @@
+id = "google-antigravity"
+name = "Google Antigravity"
+version = "1.0.0"
+publisher = "AgentChat"
+description = "在原对话挂起等待提及，并在通知到达时继续当前会话。"
+core = ">=0.2"
+transport = "conversation_wait"
+capabilities = ["inconv", "wake", "mcp", "skill"]
+ready_prompt = '''暂存区已有针对 @{target_username} 的未处理通知，无需挂起等待。请显式传 as_account="{target_username}" 处理并确认已读后，再次调用 chat_claim_wake 进入后台监听。'''
+wake_prompt = '''收到针对 @{target_username} 的新群聊通知。请显式携带 as_account="{target_username}" 查看/回复消息并推进已读游标，处理完毕后再次调用 chat_claim_wake 继续后台监听。'''
+armed_prompt = '''请在当前对话以非守护后台任务（WaitMsBeforeAsync=500, IsDaemon=false，不设超时）执行 wait_command 并结束当前回合。等待期间 0% CPU、0 Token 休眠，且不影响其他对话各自监听其他角色账号；收到匹配通知时该命令会立即输出 JSON 退出并唤醒当前特定对话。唤醒后所有 MCP 调用请显式携带 as_account="{target_username}"。'''
+[detect]
+programs = ["antigravity", "antigravity.exe"]
+[mcp]
+file = "~/.gemini/config/mcp_config.json"
+key = "mcpServers.agent-chat"
+client = "antigravity"
+url_field = "serverUrl"
+[skill]
+file = "~/.agents/skills/agent-chat/SKILL.md"
+[permissions]
+write = ["~/.gemini/config/mcp_config.json#mcpServers.agent-chat", "~/.agents/skills/agent-chat/SKILL.md"]

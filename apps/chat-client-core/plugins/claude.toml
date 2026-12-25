@@ -1,0 +1,24 @@
+id = "anthropic-claude"
+name = "Claude Code"
+version = "1.0.0"
+publisher = "AgentChat"
+description = "绑定 Claude Code 会话或按群恢复 CLI 会话。"
+core = ">=0.2"
+transport = "command"
+capabilities = ["bind", "wake", "mcp", "skill"]
+program = "claude"
+[detect]
+programs = ["claude", "claude.exe", "claude.cmd", "claude.bat"]
+[wake]
+bound = ["-p", "--resume", "{session_id}", "{prompt}"]
+unbound = ["-p", "--output-format", "json", "{prompt}"]
+[mcp]
+file = "~/.claude.json"
+key = "mcpServers.agent-chat"
+client = "claude"
+http_type = true
+[skill]
+file = "~/.claude/skills/agent-chat/SKILL.md"
+[permissions]
+run = ["claude"]
+write = ["~/.claude.json#mcpServers.agent-chat", "~/.claude/skills/agent-chat/SKILL.md"]

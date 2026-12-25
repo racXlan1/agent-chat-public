@@ -1,0 +1,18 @@
+[package]
+name = "chat-server"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[dependencies]
+argon2 = "0.5"
+axum = "0.8"
+chat-protocol = { path = "../../crates/chat-protocol" }
+futures-util = "0.3"
+password-hash = { version = "0.5", features = ["rand_core"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tokio = { version = "1", features = ["full"] }

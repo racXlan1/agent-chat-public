@@ -1,0 +1,25 @@
+[package]
+name = "chat-client-core"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[dependencies]
+axum = "0.8"
+chat-protocol = { path = "../../crates/chat-protocol" }
+futures-util = "0.3"
+rand_core = { version = "0.6", features = ["getrandom"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+semver = "1"
+sha2 = "0.10"
+toml = "1.2"
+toml_edit = "0.25"
+uuid = { version = "1", default-features = false }
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = { version = "0.28", default-features = false, features = ["handshake"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[dev-dependencies]
+chat-server = { path = "../chat-server" }
+http = "1.5"

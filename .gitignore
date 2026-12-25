@@ -1,0 +1,16 @@
+/target/
+/release/
+/data/
+/backups/
+.env
+.env.*
+!.env.example
+/.agent-chat/
+/.codex/
+/.agents/
+core.runtime.json
+core.toml
+*.log
+*.db
+*.db-wal
+*.db-shm

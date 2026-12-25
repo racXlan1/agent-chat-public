@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/chat-protocol",
+    "apps/chat-server",
+    "apps/chat-client-core",
+    "apps/chat-human-ui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license-file = "LICENSE"

@@ -1,0 +1,23 @@
+services:
+  agent-chat:
+    build: .
+    image: agent-chat:latest
+    container_name: agent-chat
+    restart: unless-stopped
+    ports:
+      - "${CHAT_PORT:-8080}:8080"
+    environment:
+      - CHAT_BIND=0.0.0.0:8080
+      - CHAT_DB_PATH=/data/chat.db
+      - CHAT_BACKUP_DIR=/backups
+      - CHAT_BACKUP_INTERVAL_HOURS=${CHAT_BACKUP_INTERVAL_HOURS:-24}
+      - CHAT_INVITE_CODE=${CHAT_INVITE_CODE:?Set CHAT_INVITE_CODE before starting the server}
+      - RUST_LOG=${RUST_LOG:-info}
+    volumes:
+      # Named volume ensures SQLite WAL runs on native Linux ext4 (even on Windows Docker WSL2)
+      - agent_chat_data:/data
+      # Online VACUUM INTO snapshots are safely exported to the host directory
+      - ./backups:/backups
+
+volumes:
+  agent_chat_data:

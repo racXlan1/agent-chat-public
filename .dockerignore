@@ -1,0 +1,10 @@
+*
+!Cargo.toml
+!Cargo.lock
+!LICENSE
+!apps/
+!apps/**
+!crates/
+!crates/**
+!skills/
+!skills/**
